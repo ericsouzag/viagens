@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamantina — Diário de Expedição</title>
+<meta name="claude:search" content="Guia de viagem de quatro dias para Diamantina, Minas Gerais, no Réveillon de 2026 para 2027. Mostra o roteiro dia a dia com horários, distâncias de carro, trilhas, cachoeiras e telefones oficiais dos parques estaduais do Rio Preto e do Biribiri. Tem uma barra no topo com contagem regressiva para a próxima parada e lembretes. Parece um diário de expedição, em tons de mata e papel envelhecido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1C2E22; --parchment:#F3ECDA; --parchment-2:#EAE0C7;
+    --clay:#B3491F; --clay-2:#8f3a18; --moss:#57724A; --amber:#D89B3C;
+    --ink:#24231F; --ink-soft:#54503f; --trail:#8C7A5B; --line:rgba(140,122,91,.35);
+    --alert:#8C2F1B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--parchment); color:var(--ink);
+    font-family:'Work Sans',sans-serif; -webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='none' stroke='%238C7A5B' stroke-width='1' opacity='0.12'><path d='M-20,60 Q100,20 200,70 T420,50'/><path d='M-20,140 Q120,100 220,150 T420,130'/><path d='M-20,220 Q110,260 210,220 T420,240'/><path d='M-20,300 Q130,340 230,300 T420,320'/></g></svg>");
+    background-attachment:fixed; background-size:600px 600px;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  #nextbar{
+    position:sticky; top:0; z-index:50; background:var(--pine); color:var(--parchment);
+    padding:10px 18px; display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--clay);
+    font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  #nextbar .label{color:var(--amber); letter-spacing:.06em; font-size:11px; margin-right:8px;}
+  #nextbar .title{font-weight:600; color:#fff;}
+  #nextbar .count{color:var(--amber); font-weight:600;}
+  #nextbar button{
+    background:transparent; border:1px solid var(--amber); color:var(--amber);
+    font-family:'IBM Plex Mono',monospace; font-size:12px; padding:5px 10px;
+    border-radius:3px; cursor:pointer;
+  }
+  #nextbar button:hover{background:var(--amber); color:var(--pine);}
+  #nextbar button:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+
+  .hero{position:relative; background:var(--pine); color:var(--parchment); padding:64px 24px 84px; overflow:hidden; isolation:isolate;}
+  .hero .photo{position:absolute; inset:0; z-index:0; background-size:cover; background-position:center 60%;}
+  .hero .veil{position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(28,46,34,.3) 0%,rgba(28,46,34,.62) 70%,var(--pine) 100%);}
+  .hero .compass{position:absolute; top:18px; right:22px; z-index:2; width:52px; height:52px; opacity:.5;}
+  .hero .eyebrow,.hero h1,.hero p{position:relative; z-index:2;}
+  .hero .eyebrow{font-family:'IBM Plex Mono',monospace; letter-spacing:.14em; text-transform:uppercase; font-size:12px; color:var(--amber); margin-bottom:14px; font-weight:600;}
+  .hero h1{font-size:clamp(40px,8vw,80px); line-height:.95; margin:0 0 16px; font-weight:700;}
+  .hero p{max-width:540px; color:var(--parchment-2); font-size:16px; line-height:1.55;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  .base{margin:-48px auto 0; position:relative; z-index:5;}
+  .base-card{background:var(--parchment); border:1px solid var(--line); border-radius:6px; padding:26px 28px; box-shadow:0 12px 30px rgba(28,46,34,.18);}
+  .base-card .kicker{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--clay);}
+  .base-card h2{margin:6px 0 4px; font-size:26px;}
+  .base-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin-top:16px; font-size:14px;}
+  .base-grid .k{color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.04em;}
+  .base-grid .v{margin-bottom:10px;}
+
+  .clima{
+    background:var(--pine); color:var(--parchment); border-radius:6px;
+    padding:16px 18px; margin:26px 0 0;
+  }
+  .clima-titulo{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em;
+                text-transform:uppercase; color:var(--amber); margin-bottom:12px;}
+  .clima-dias{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .clima-dia{display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center;}
+  .clima-dia .cd{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--parchment-2);}
+  .clima-dia .ci{font-size:20px; line-height:1.2;}
+  .clima-dia .ct{font-family:'Fraunces',serif; font-size:19px; font-weight:600;}
+  .clima-dia .cc{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--amber);}
+  .clima-nota{font-size:12.5px; color:var(--parchment-2); margin-top:12px; text-align:center;}
+
+  .alerta{
+    background:#f7e4dc; border:1px solid var(--alert); border-left-width:5px;
+    border-radius:5px; padding:18px 20px; margin:30px 0 10px;
+  }
+  .alerta h3{margin:0 0 8px; font-size:17px; color:var(--alert);}
+  .alerta p{margin:0 0 10px; font-size:14px; line-height:1.6; color:var(--ink);}
+  .alerta p:last-child{margin-bottom:0;}
+  .alerta .tel{font-family:'IBM Plex Mono',monospace; font-weight:600; background:#fff; padding:2px 7px; border-radius:3px;}
+
+  .log{padding:30px 0 100px;}
+  .day{position:relative; padding-left:54px; margin-bottom:56px;}
+  .day::before{content:""; position:absolute; left:20px; top:6px; bottom:-56px; width:2px; background:repeating-linear-gradient(to bottom,var(--trail) 0 6px, transparent 6px 12px);}
+  .day:last-child::before{display:none;}
+  .day-num{position:absolute; left:0; top:0; width:42px; height:42px; border-radius:50%; background:var(--pine); color:var(--amber); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; border:2px solid var(--amber);}
+  .day-head{margin-bottom:18px;}
+  .day-head .date{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--clay); letter-spacing:.06em;}
+  .day-head h2{margin:2px 0 0; font-size:24px;}
+
+  .stop{background:#fff; border:1px solid var(--line); border-radius:5px; padding:16px 18px; margin-bottom:12px; display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:start;}
+  .stop.destaque{border-color:var(--amber); border-left:4px solid var(--amber);}
+  .stop .time{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--clay); font-weight:600; padding-top:2px;}
+  .stop h3{margin:0 0 4px; font-size:17px;}
+  .stop p{margin:0 0 10px; font-size:14px; color:var(--ink-soft); line-height:1.55;}
+  .stop .meta{display:flex; gap:14px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--moss); margin-bottom:10px;}
+  .stop .links{display:flex; gap:8px; flex-wrap:wrap;}
+  .stop .links a{font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:5px 9px; border:1px solid var(--ink); border-radius:3px; text-decoration:none;}
+  .stop .links a:hover{background:var(--ink); color:var(--parchment);}
+  .tag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.05em; background:var(--parchment-2); color:var(--ink-soft); padding:2px 7px; border-radius:3px; margin-bottom:8px;}
+  .tag.alt{background:#f1e2d9; color:var(--clay);}
+  .stop.current{box-shadow:0 0 0 2px var(--amber) inset;}
+  .stop-photo{grid-column:1/-1; margin-top:2px;}
+  .stop-photo img{width:100%; height:190px; object-fit:cover; border-radius:4px; display:block;}
+  .stop-photo .credit{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-soft); margin-top:5px;}
+  .stop-photo .credit a{color:var(--moss);}
+
+  .nota{background:var(--parchment-2); border-radius:4px; padding:11px 13px; font-size:13px; line-height:1.55; margin-bottom:10px; border-left:3px solid var(--moss);}
+
+  footer{background:var(--pine); color:var(--parchment-2); padding:44px 24px 64px;}
+  .foot-wrap{max-width:920px; margin:0 auto;}
+  footer h3{color:var(--amber); font-size:15px; margin:0 0 12px;}
+  footer h3:not(:first-child){margin-top:28px;}
+  footer ul{margin:0; padding-left:18px; font-size:13.5px; line-height:1.8;}
+  footer .contato{font-family:'IBM Plex Mono',monospace; font-size:13px; background:rgba(255,255,255,.07); padding:12px 14px; border-radius:4px; margin-top:8px; line-height:1.8;}
+
+  @media (max-width:620px){
+    .base-grid{grid-template-columns:1fr;}
+    .stop{grid-template-columns:1fr;}
+    .stop .time{padding-top:0;}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<div id="nextbar">
+  <div><span class="label">PRÓXIMA PARADA</span><span class="title" id="nb-title">calculando</span></div>
+  <div class="count" id="nb-count"></div>
+  <button id="nb-notify">ativar lembretes</button>
+</div>
+
+<section class="hero">
+  <div class="photo" id="hero-photo" style="background-image:url(data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ceu%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C2E22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23152219%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22url%28%23ceu%29%22%2F%3E%3Ccircle%20cx%3D%22690%22%20cy%3D%2262%22%20r%3D%2226%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22145%22%20width%3D%2258%22%20height%3D%2295%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M34%2C145%20L69.0%2C127%20L104%2C145%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22167%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22201%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%22167%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%22201%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22120%22%20width%3D%2272%22%20height%3D%22120%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M102%2C120%20L144.0%2C102%20L186%2C120%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%22142%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%22176%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22142%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22176%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22160%22%20width%3D%2286%22%20height%3D%2280%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M184%2C160%20L233.0%2C142%20L282%2C160%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22204%22%20y%3D%22182%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22204%22%20y%3D%22216%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22256%22%20y%3D%22182%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22256%22%20y%3D%22216%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22286%22%20y%3D%22130%22%20width%3D%2258%22%20height%3D%22110%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M280%2C130%20L315.0%2C112%20L350%2C130%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22152%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22186%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22152%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22186%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22152%22%20width%3D%2272%22%20height%3D%2288%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M348%2C152%20L390.0%2C134%20L432%2C152%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22368%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22368%22%20y%3D%22208%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22406%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22406%22%20y%3D%22208%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22436%22%20y%3D%22110%22%20width%3D%2286%22%20height%3D%22130%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M430%2C110%20L479.0%2C92%20L528%2C110%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22450%22%20y%3D%22132%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22450%22%20y%3D%22166%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22502%22%20y%3D%22132%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22502%22%20y%3D%22166%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22532%22%20y%3D%22148%22%20width%3D%2258%22%20height%3D%2292%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M526%2C148%20L561.0%2C130%20L596%2C148%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22546%22%20y%3D%22170%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22546%22%20y%3D%22204%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22570%22%20y%3D%22170%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22570%22%20y%3D%22204%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22600%22%20y%3D%22135%22%20width%3D%2272%22%20height%3D%22105%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M594%2C135%20L636.0%2C117%20L678%2C135%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22614%22%20y%3D%22157%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22614%22%20y%3D%22191%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22157%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22191%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22682%22%20y%3D%22162%22%20width%3D%2286%22%20height%3D%2278%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M676%2C162%20L725.0%2C144%20L774%2C162%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22696%22%20y%3D%22184%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22696%22%20y%3D%22218%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22748%22%20y%3D%22184%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22748%22%20y%3D%22218%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22778%22%20y%3D%22125%22%20width%3D%2258%22%20height%3D%22115%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M772%2C125%20L807.0%2C107%20L842%2C125%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22792%22%20y%3D%22147%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22792%22%20y%3D%22181%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22816%22%20y%3D%22147%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22816%22%20y%3D%22181%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%2292%22%20width%3D%22130%22%20height%3D%22148%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M322%2C92%20L395%2C58%20L468%2C92%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%22344%22%20y%3D%2252%22%20width%3D%2226%22%20height%3D%2246%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M340%2C52%20L357%2C30%20L374%2C52%20Z%22%20fill%3D%22%23B3491F%22%2F%3E%3Crect%20x%3D%22420%22%20y%3D%2252%22%20width%3D%2226%22%20height%3D%2246%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M416%2C52%20L433%2C30%20L450%2C52%20Z%22%20fill%3D%22%23B3491F%22%2F%3E%3Crect%20x%3D%22386%22%20y%3D%22150%22%20width%3D%2218%22%20height%3D%2290%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22395%22%20cy%3D%22118%22%20r%3D%2213%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22240%22%20width%3D%22800%22%20height%3D%2260%22%20fill%3D%22%23152219%22%2F%3E%3Cellipse%20cx%3D%228%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%2272%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22104%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22136%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22168%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22232%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22264%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22296%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22328%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22360%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22392%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22424%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22456%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22488%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22520%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22552%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22584%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22616%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22648%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22680%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22712%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22744%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22776%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22808%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3C%2Fsvg%3E)"></div>
+  <div class="veil"></div>
+  <svg class="compass" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#D89B3C" stroke-width="1.5"/><path d="M50,10 L58,50 L50,90 L42,50 Z" fill="#D89B3C" opacity=".8"/><circle cx="50" cy="50" r="3" fill="#F3ECDA"/></svg>
+  <div class="eyebrow">Diário de expedição · 30 dez 2026 — 02 jan 2027</div>
+  <h1>Diamantina</h1>
+  <p>Réveillon no Vale do Jequitinhonha: dois parques estaduais, o centro histórico tombado pela UNESCO e a virada no Largo Dom João.</p>
+</section>
+
+<div class="wrap">
+  <div class="base">
+    <div class="base-card">
+      <div class="kicker">Base de operações</div>
+      <h2>Hospedagem em Diamantina</h2>
+      <div class="base-grid">
+        <div><div class="k">Check-in</div><div class="v">30/12/2026 — quarta</div></div>
+        <div><div class="k">Check-out</div><div class="v">02/01/2027 — sábado</div></div>
+        <div><div class="k">De São Gonçalo do Pará</div><div class="v">≈315 km · ≈5h30 de carro</div></div>
+        <div><div class="k">Até o Parque do Biribiri</div><div class="v">≈20 km · ≈40 min</div></div>
+        <div><div class="k">Até o Parque do Rio Preto</div><div class="v">≈67 km · ≈1h30 (14 km de terra no fim)</div></div>
+        <div><div class="k">Réveillon</div><div class="v">Largo Dom João, a partir das 22h</div></div>
+      </div>
+    </div>
+
+    <div class="clima">
+      <div class="clima-titulo">Previsão para os quatro dias</div>
+      <div class="clima-dias">
+        <div class="clima-dia"><span class="cd">qua 30</span><span class="ci">☀</span><span class="ct">28°</span><span class="cc">15% chuva</span></div>
+        <div class="clima-dia"><span class="cd">qui 31</span><span class="ci">☀</span><span class="ct">29°</span><span class="cc">sem chuva</span></div>
+        <div class="clima-dia"><span class="cd">sex 01</span><span class="ci">⛅</span><span class="ct">29°</span><span class="cc">5% chuva</span></div>
+        <div class="clima-dia"><span class="cd">sáb 02</span><span class="ci">☀</span><span class="ct">29°</span><span class="cc">sem chuva</span></div>
+      </div>
+      <div class="clima-nota">Sol firme e noite da virada limpa. Mínimas perto de 18&nbsp;°C.</div>
+    </div>
+
+    <div class="alerta">
+      <h3>Inverti o 31/12 e o 01/01 — e aqui está o porquê</h3>
+      <p>Seu plano previa o Rio Preto no dia 01/01. Dois problemas com isso: a trilha da Cachoeira do Crioulo <strong>só pode ser feita com guia</strong>, e os grupos saem às 9h, 10h e 11h. Somando 67 km até a portaria (os últimos 14 km em estrada de terra), você precisaria sair de Diamantina por volta das 7h — no primeiro dia do ano, depois do réveillon.</p>
+      <p><strong>Resolvido:</strong> o IEF confirma que o Rio Preto funciona de terça a domingo <em>e também em feriados</em>, das 7h às 17h. Ou seja, ele abriria nos dois dias. Mas a questão do guia permanece — e é ela que decide.</p>
+      <p>O Biribiri resolve: abre <strong>todos os dias, inclusive feriados</strong>, é gratuito, o acesso aos atrativos é de carro e as caminhadas são curtas. É o dia perfeito para 1º de janeiro. Por isso: Rio Preto no 31, Biribiri no 01.</p>
+      <p><strong>Ligue antes de sair de casa:</strong> <span class="tel">(38) 99976-5621</span> — pergunte se há guia disponível para a trilha do Crioulo no dia 31 e em que horário sai o grupo. É a única coisa que pode derrubar o plano do dia.</p>
+    </div>
+  </div>
+
+  <div class="log">
+
+    <div class="day">
+      <div class="day-num">01</div>
+      <div class="day-head">
+        <div class="date">Quarta · 30/12/2026</div>
+        <h2>Estrada e centro histórico</h2>
+      </div>
+
+      <div class="stop" data-start="2026-12-30T07:00" data-title="Saída de São Gonçalo do Pará">
+        <div class="time mono">07:00</div>
+        <div>
+          <span class="tag">deslocamento</span>
+          <h3>São Gonçalo do Pará → Diamantina</h3>
+          <p>Cerca de 315 km, umas 5h30 de viagem. Saindo às 7h você chega para almoçar. Véspera de feriado costuma carregar a estrada, então vale sair cedo mesmo.</p>
+          <div class="meta"><span>315 km</span><span>≈5h30</span><span>asfalto</span></div>
+          <div class="links"><a href="https://www.google.com/maps/dir/?api=1&origin=S%C3%A3o+Gon%C3%A7alo+do+Par%C3%A1,+MG&destination=Diamantina,+MG" target="_blank" rel="noopener">rota no maps</a></div>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2026-12-30T13:00" data-title="Check-in e almoço">
+        <div class="time mono">13:00</div>
+        <div>
+          <span class="tag">logística</span>
+          <h3>Check-in e almoço</h3>
+          <p>Deixar as coisas, comer e respirar antes de sair a pé. O centro histórico é compacto e ladeirento — dá para fazer tudo caminhando.</p>
+        </div>
+      </div>
+
+      <div class="stop destaque" data-start="2026-12-30T15:00" data-title="Centro histórico de Diamantina">
+        <div class="time mono">15:00 – 18:00</div>
+        <div>
+          <span class="tag">cultural</span>
+          <h3>Centro histórico a pé</h3>
+          <p>Hoje é o melhor dia para os museus: quarta-feira, com tudo funcionando. Na quinta muita coisa fecha mais cedo por causa da virada, e na sexta é feriado.</p>
+          <div class="nota"><strong>Roteiro sugerido:</strong> Casa da Glória (o passadiço azul entre os dois casarões, aberto todo dia, 9h–17h) → Museu do Diamante (terça a sábado, 10h–17h) → Casa Juscelino (terça a domingo, 9h–17h, R$10) → Igreja de São Francisco de Assis (R$5) → Mercado Velho dos Tropeiros.</div>
+          <div class="meta"><span>a pé</span><span>ruas de pedra</span></div>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Casa+da+Gl%C3%B3ria+Diamantina+MG" target="_blank" rel="noopener">Casa da Glória no maps</a></div>
+          <div class="stop-photo" data-fotos="Centro histórico de Diamantina|Casa da Glória Diamantina|Diamantina"><img src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ceu%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C2E22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23152219%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22url%28%23ceu%29%22%2F%3E%3Ccircle%20cx%3D%22690%22%20cy%3D%2262%22%20r%3D%2226%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22145%22%20width%3D%2258%22%20height%3D%2295%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M34%2C145%20L69.0%2C127%20L104%2C145%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22167%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22201%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%22167%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2278%22%20y%3D%22201%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22120%22%20width%3D%2272%22%20height%3D%22120%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M102%2C120%20L144.0%2C102%20L186%2C120%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%22142%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%22176%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22142%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22176%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22160%22%20width%3D%2286%22%20height%3D%2280%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M184%2C160%20L233.0%2C142%20L282%2C160%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22204%22%20y%3D%22182%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22204%22%20y%3D%22216%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22256%22%20y%3D%22182%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22256%22%20y%3D%22216%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22286%22%20y%3D%22130%22%20width%3D%2258%22%20height%3D%22110%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M280%2C130%20L315.0%2C112%20L350%2C130%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22152%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%22186%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22152%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22186%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22152%22%20width%3D%2272%22%20height%3D%2288%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M348%2C152%20L390.0%2C134%20L432%2C152%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22368%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22368%22%20y%3D%22208%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22406%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22406%22%20y%3D%22208%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22436%22%20y%3D%22110%22%20width%3D%2286%22%20height%3D%22130%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M430%2C110%20L479.0%2C92%20L528%2C110%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22450%22%20y%3D%22132%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22450%22%20y%3D%22166%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22502%22%20y%3D%22132%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22502%22%20y%3D%22166%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22532%22%20y%3D%22148%22%20width%3D%2258%22%20height%3D%2292%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M526%2C148%20L561.0%2C130%20L596%2C148%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22546%22%20y%3D%22170%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22546%22%20y%3D%22204%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22570%22%20y%3D%22170%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22570%22%20y%3D%22204%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22600%22%20y%3D%22135%22%20width%3D%2272%22%20height%3D%22105%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M594%2C135%20L636.0%2C117%20L678%2C135%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22614%22%20y%3D%22157%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22614%22%20y%3D%22191%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22157%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22191%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22682%22%20y%3D%22162%22%20width%3D%2286%22%20height%3D%2278%22%20fill%3D%22%234a6340%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M676%2C162%20L725.0%2C144%20L774%2C162%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22696%22%20y%3D%22184%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22696%22%20y%3D%22218%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22748%22%20y%3D%22184%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22748%22%20y%3D%22218%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22778%22%20y%3D%22125%22%20width%3D%2258%22%20height%3D%22115%22%20fill%3D%22%2357724A%22%20opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M772%2C125%20L807.0%2C107%20L842%2C125%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%22792%22%20y%3D%22147%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22792%22%20y%3D%22181%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22816%22%20y%3D%22147%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22816%22%20y%3D%22181%22%20width%3D%2212%22%20height%3D%2216%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%2292%22%20width%3D%22130%22%20height%3D%22148%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M322%2C92%20L395%2C58%20L468%2C92%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%22344%22%20y%3D%2252%22%20width%3D%2226%22%20height%3D%2246%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M340%2C52%20L357%2C30%20L374%2C52%20Z%22%20fill%3D%22%23B3491F%22%2F%3E%3Crect%20x%3D%22420%22%20y%3D%2252%22%20width%3D%2226%22%20height%3D%2246%22%20fill%3D%22%233d5436%22%2F%3E%3Cpath%20d%3D%22M416%2C52%20L433%2C30%20L450%2C52%20Z%22%20fill%3D%22%23B3491F%22%2F%3E%3Crect%20x%3D%22386%22%20y%3D%22150%22%20width%3D%2218%22%20height%3D%2290%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22395%22%20cy%3D%22118%22%20r%3D%2213%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22240%22%20width%3D%22800%22%20height%3D%2260%22%20fill%3D%22%23152219%22%2F%3E%3Cellipse%20cx%3D%228%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%2272%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22104%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22136%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22168%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22232%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22264%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22296%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22328%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22360%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22392%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22424%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22456%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22488%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22520%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22552%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22584%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22616%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22648%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22680%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22712%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22744%22%20cy%3D%22280%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22776%22%20cy%3D%22262%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22808%22%20cy%3D%22271%22%20rx%3D%2213%22%20ry%3D%226%22%20fill%3D%22%2357724A%22%20opacity%3D%220.25%22%2F%3E%3C%2Fsvg%3E" alt="Centro histórico de Diamantina"><div class="credit">ilustração do guia</div></div>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2026-12-30T19:30" data-title="Jantar no centro">
+        <div class="time mono">19:30</div>
+        <div>
+          <span class="tag">gastronomia</span>
+          <h3>Jantar no centro</h3>
+          <p>O Mercado Velho e as ruas em volta da Rua da Quitanda concentram a maior parte dos restaurantes e bares. Dormir cedo: amanhã a saída é às 6h30.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-num">02</div>
+      <div class="day-head">
+        <div class="date">Quinta · 31/12/2026 — Réveillon</div>
+        <h2>Parque do Rio Preto e a virada</h2>
+      </div>
+
+      <div class="stop destaque" data-start="2026-12-31T06:30" data-title="Saída para o Rio Preto">
+        <div class="time mono">06:30</div>
+        <div>
+          <span class="tag alt">deslocamento · atenção</span>
+          <h3>Diamantina → Portaria do Parque do Rio Preto</h3>
+          <p>São 53 km de asfalto até São Gonçalo do Rio Preto e mais 14 km de estrada de terra até a portaria. Saindo às 6h30 você chega por volta das 8h30, com folga para a saída de guia das 9h.</p>
+          <div class="nota">A estrada de terra é sinalizada e não exige 4x4. A previsão para o dia é de <strong>sol e nada de chuva</strong>, então ela deve estar firme — mas vá devagar mesmo assim, é via rural sem acostamento.</div>
+          <div class="meta"><span>67 km no total</span><span>≈1h30</span><span>14 km de terra</span></div>
+          <div class="links"><a href="https://www.google.com/maps/dir/?api=1&origin=Diamantina,+MG&destination=Parque+Estadual+do+Rio+Preto,+S%C3%A3o+Gon%C3%A7alo+do+Rio+Preto,+MG" target="_blank" rel="noopener">rota no maps</a></div>
+        </div>
+      </div>
+
+      <div class="stop destaque" data-start="2026-12-31T09:00" data-title="Trilha da Cachoeira do Crioulo">
+        <div class="time mono">09:00 – 12:00</div>
+        <div>
+          <span class="tag alt">trilha · exige guia</span>
+          <h3>Cachoeira do Crioulo</h3>
+          <p>Queda de 30 metros sobre um poço escuro, cercado de areia clara. A trilha tem 6,5 km, leva cerca de 3 horas e o grau de dificuldade é médio a alto.</p>
+          <div class="nota"><strong>Obrigatório ir com guia.</strong> Os grupos saem às 9h, 10h e 11h — confirme o horário exato ao ligar, porque o parque já mudou isso antes. A recomendação oficial é iniciar antes das 11h.</div>
+          <div class="meta"><span>6,5 km</span><span>≈3h</span><span>médio a alto</span><span>R$20/pessoa</span></div>
+          <div class="stop-photo" data-fotos="Cachoeira do Crioulo|Parque Estadual do Rio Preto|Rio Preto São Gonçalo"><img src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ceu%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C2E22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23152219%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22agua%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.95%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23F3ECDA%22%20stop-opacity%3D%220.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F3ECDA%22%20stop-opacity%3D%220.45%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22url%28%23ceu%29%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C36%20L120%2C16%20L238%2C62%20L276%2C170%20L262%2C300%20Z%22%20fill%3D%22%2332493a%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C96%20L96%2C78%20L198%2C124%20L228%2C300%20Z%22%20fill%3D%22%23273a2e%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M800%2C300%20L800%2C26%20L664%2C8%20L534%2C66%20L512%2C300%20Z%22%20fill%3D%22%232c4234%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M800%2C300%20L800%2C104%20L700%2C86%20L586%2C132%20L562%2C300%20Z%22%20fill%3D%22%2322342a%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M276%2C170%20L262%2C300%20L512%2C300%20L534%2C66%20L276%2C62%20Z%22%20fill%3D%22%23152219%22%20opacity%3D%220.92%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22100%22%20rx%3D%2234%22%20ry%3D%2210%22%20fill%3D%22%2357724A%22%20opacity%3D%220.18%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22140%22%20rx%3D%2240%22%20ry%3D%228%22%20fill%3D%22%2357724A%22%20opacity%3D%220.15%22%2F%3E%3Cellipse%20cx%3D%22330%22%20cy%3D%22190%22%20rx%3D%2228%22%20ry%3D%227%22%20fill%3D%22%2357724A%22%20opacity%3D%220.12%22%2F%3E%3Cellipse%20cx%3D%22486%22%20cy%3D%22210%22%20rx%3D%2232%22%20ry%3D%229%22%20fill%3D%22%2357724A%22%20opacity%3D%220.13%22%2F%3E%3Cpath%20d%3D%22M352%2C58%20Q368%2C52%20400%2C52%20Q432%2C52%20448%2C58%20Q462%2C140%20470%2C206%20Q436%2C214%20400%2C214%20Q364%2C214%20330%2C206%20Q338%2C140%20352%2C58%20Z%22%20fill%3D%22url%28%23agua%29%22%2F%3E%3Cpath%20d%3D%22M374%2C56%20Q366.2%2C130%20355.8%2C206%20L364.8%2C206%20Q375.2%2C130%20383%2C56%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M394%2C56%20Q392.2%2C130%20389.8%2C206%20L402.8%2C206%20Q405.2%2C130%20407%2C56%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.65%22%2F%3E%3Cpath%20d%3D%22M416%2C56%20Q420.8%2C130%20427.2%2C206%20L435.2%2C206%20Q428.8%2C130%20424%2C56%20Z%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.45%22%2F%3E%3Crect%20x%3D%22344%22%20y%3D%2248%22%20width%3D%22112%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233a5543%22%2F%3E%3Cellipse%20cx%3D%22394%22%20cy%3D%22228%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.19%22%2F%3E%3Cellipse%20cx%3D%22366%22%20cy%3D%22222%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.36%22%2F%3E%3Cellipse%20cx%3D%22440%22%20cy%3D%22227%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.20%22%2F%3E%3Cellipse%20cx%3D%22330%22%20cy%3D%22235%22%20rx%3D%227%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.25%22%2F%3E%3Cellipse%20cx%3D%22337%22%20cy%3D%22205%22%20rx%3D%2212%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.32%22%2F%3E%3Cellipse%20cx%3D%22404%22%20cy%3D%22224%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.28%22%2F%3E%3Cellipse%20cx%3D%22407%22%20cy%3D%22227%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.48%22%2F%3E%3Cellipse%20cx%3D%22423%22%20cy%3D%22239%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.31%22%2F%3E%3Cellipse%20cx%3D%22394%22%20cy%3D%22223%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.24%22%2F%3E%3Cellipse%20cx%3D%22383%22%20cy%3D%22213%22%20rx%3D%229%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.39%22%2F%3E%3Cellipse%20cx%3D%22373%22%20cy%3D%22226%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.43%22%2F%3E%3Cellipse%20cx%3D%22402%22%20cy%3D%22240%22%20rx%3D%2211%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.50%22%2F%3E%3Cellipse%20cx%3D%22396%22%20cy%3D%22216%22%20rx%3D%2217%22%20ry%3D%229%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.21%22%2F%3E%3Cellipse%20cx%3D%22337%22%20cy%3D%22234%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.35%22%2F%3E%3Cellipse%20cx%3D%22462%22%20cy%3D%22229%22%20rx%3D%2214%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.39%22%2F%3E%3Cellipse%20cx%3D%22421%22%20cy%3D%22218%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.39%22%2F%3E%3Cellipse%20cx%3D%22362%22%20cy%3D%22218%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.53%22%2F%3E%3Cellipse%20cx%3D%22338%22%20cy%3D%22227%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.44%22%2F%3E%3Cellipse%20cx%3D%22343%22%20cy%3D%22202%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.27%22%2F%3E%3Cellipse%20cx%3D%22352%22%20cy%3D%22236%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.34%22%2F%3E%3Cellipse%20cx%3D%22405%22%20cy%3D%22227%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.46%22%2F%3E%3Cellipse%20cx%3D%22416%22%20cy%3D%22229%22%20rx%3D%2210%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.50%22%2F%3E%3Cellipse%20cx%3D%22437%22%20cy%3D%22230%22%20rx%3D%2212%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.51%22%2F%3E%3Cellipse%20cx%3D%22435%22%20cy%3D%22202%22%20rx%3D%228%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.32%22%2F%3E%3Cellipse%20cx%3D%22347%22%20cy%3D%22243%22%20rx%3D%2216%22%20ry%3D%229%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.22%22%2F%3E%3Cellipse%20cx%3D%22410%22%20cy%3D%22230%22%20rx%3D%228%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.35%22%2F%3E%3Cellipse%20cx%3D%22379%22%20cy%3D%22220%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.33%22%2F%3E%3Cellipse%20cx%3D%22363%22%20cy%3D%22236%22%20rx%3D%2216%22%20ry%3D%229%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.43%22%2F%3E%3Cellipse%20cx%3D%22341%22%20cy%3D%22222%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.19%22%2F%3E%3Cellipse%20cx%3D%22460%22%20cy%3D%22211%22%20rx%3D%2216%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.47%22%2F%3E%3Cellipse%20cx%3D%22370%22%20cy%3D%22231%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.41%22%2F%3E%3Cellipse%20cx%3D%22406%22%20cy%3D%22225%22%20rx%3D%228%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.23%22%2F%3E%3Cellipse%20cx%3D%22397%22%20cy%3D%22225%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.22%22%2F%3E%3Cellipse%20cx%3D%22428%22%20cy%3D%22230%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.50%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22254%22%20rx%3D%22186%22%20ry%3D%2240%22%20fill%3D%22%230d1710%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22250%22%20rx%3D%22150%22%20ry%3D%2229%22%20fill%3D%22%23172a1e%22%20opacity%3D%220.9%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22240%22%20rx%3D%2292%22%20ry%3D%2216%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.1%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C280%20Q180%2C262%20400%2C290%20Q620%2C262%20800%2C280%20L800%2C300%20Z%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.3%22%2F%3E%3Cpath%20d%3D%22M18%2C300%20Q27%2C254%2038%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M76%2C300%20Q85%2C242%2096%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.47%22%2F%3E%3Cpath%20d%3D%22M134%2C300%20Q143%2C230%20154%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.59%22%2F%3E%3Cpath%20d%3D%22M192%2C300%20Q201%2C218%20212%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M250%2C300%20Q259%2C254%20270%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.47%22%2F%3E%3Cpath%20d%3D%22M308%2C300%20Q317%2C242%20328%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.59%22%2F%3E%3Cpath%20d%3D%22M366%2C300%20Q375%2C230%20386%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M424%2C300%20Q433%2C218%20444%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.47%22%2F%3E%3Cpath%20d%3D%22M482%2C300%20Q491%2C254%20502%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.59%22%2F%3E%3Cpath%20d%3D%22M540%2C300%20Q549%2C242%20560%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M598%2C300%20Q607%2C230%20618%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.47%22%2F%3E%3Cpath%20d%3D%22M656%2C300%20Q665%2C218%20676%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.59%22%2F%3E%3Cpath%20d%3D%22M714%2C300%20Q723%2C254%20734%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M772%2C300%20Q781%2C242%20792%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.47%22%2F%3E%3C%2Fsvg%3E" alt="Cachoeira do Crioulo"><div class="credit">ilustração do guia</div></div>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2026-12-31T12:30" data-title="Almoço no parque">
+        <div class="time mono">12:30</div>
+        <div>
+          <span class="tag">gastronomia</span>
+          <h3>Restaurante do parque</h3>
+          <p>O Rio Preto tem uma das melhores estruturas entre os parques estaduais de Minas, com restaurante por quilo dentro da unidade. Resolve o almoço sem ter que voltar à cidade.</p>
+          <div class="meta"><span>≈R$69/kg</span></div>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2026-12-31T14:00" data-title="Volta para Diamantina">
+        <div class="time mono">14:00</div>
+        <div>
+          <span class="tag">deslocamento</span>
+          <h3>Volta para Diamantina</h3>
+          <p>Saindo às 14h você chega por volta das 15h30, com tempo real de banho, descanso e um cochilo antes da virada.</p>
+          <div class="meta"><span>67 km</span><span>≈1h30</span></div>
+        </div>
+      </div>
+
+      <div class="stop destaque" data-start="2026-12-31T22:00" data-title="Réveillon no Largo Dom João">
+        <div class="time mono">22:00 →</div>
+        <div>
+          <span class="tag alt">réveillon</span>
+          <h3>Virada no Largo Dom João</h3>
+          <p>A festa pública acontece no Largo Dom João a partir das 22h, com entrada gratuita. O line-up desta virada tem Felipe Junior e Projeto Vixe Maria, Wilson e Bruno, Max Willer e Vitória Dias. Como o centro é compacto, dá para ir a pé da maioria das hospedagens.</p>
+          <div class="nota">Previsão para a noite da virada: <strong>céu limpo, sem chuva</strong>, mínima de 18&nbsp;°C. Noite boa para ficar na rua.</div>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Largo+Dom+Jo%C3%A3o+Diamantina+MG" target="_blank" rel="noopener">Largo Dom João no maps</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-num">03</div>
+      <div class="day-head">
+        <div class="date">Sexta · 01/01/2027 — Ano novo</div>
+        <h2>Parque do Biribiri, sem pressa</h2>
+      </div>
+
+      <div class="stop" data-start="2027-01-01T09:30" data-title="Manhã livre">
+        <div class="time mono">até 10:00</div>
+        <div>
+          <span class="tag">descanso</span>
+          <h3>Dormir até a hora que der</h3>
+          <p>O Biribiri não tem hora marcada nem guia para pegar. Abre às 8h e fecha às 17h30, todos os dias — inclusive feriado. Esse é justamente o motivo de ele estar aqui e não ontem.</p>
+        </div>
+      </div>
+
+      <div class="stop destaque" data-start="2027-01-01T10:30" data-title="Cachoeira dos Cristais e Vila de Biribiri">
+        <div class="time mono">10:30 – 14:00</div>
+        <div>
+          <span class="tag">cachoeira · vila</span>
+          <h3>Cachoeira dos Cristais + Vila de Biribiri</h3>
+          <p>Vá primeiro ao ponto mais distante e volte parando no resto — economiza um bom pedaço de estrada. A Cachoeira dos Cristais fica a cerca de 12 km da entrada, e logo adiante está a vila operária do século 19, com igrejinha e casario preservado.</p>
+          <div class="nota">A Cachoeira dos Cristais tem poço fundo e volume de água maior que a Sentinela — redobre o cuidado no banho, ainda mais em janeiro, com o rio cheio.</div>
+          <div class="meta"><span>≈12 km da entrada</span><span>acesso de carro</span><span>gratuito</span></div>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Vila+do+Biribiri+Diamantina+MG" target="_blank" rel="noopener">Vila de Biribiri no maps</a></div>
+          <div class="stop-photo" data-fotos="Vila do Biribiri|Biribiri Diamantina|Parque Estadual do Biribiri|Biribiri"><img src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ceu%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C2E22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23152219%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22url%28%23ceu%29%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C150%20L130%2C78%20L260%2C140%20L390%2C70%20L520%2C136%20L660%2C86%20L800%2C146%20L800%2C300%20Z%22%20fill%3D%22%232c4134%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C196%20L150%2C152%20L310%2C200%20L470%2C158%20L640%2C204%20L800%2C170%20L800%2C300%20Z%22%20fill%3D%22%2335503c%22%20opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M101%2C180%20L139.0%2C164%20L177%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22144%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22178%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M171%2C180%20L209.0%2C164%20L247%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22248%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M241%2C180%20L279.0%2C164%20L317%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22260%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22284%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22318%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M311%2C180%20L349.0%2C164%20L387%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22388%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M381%2C180%20L419.0%2C164%20L457%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22400%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22424%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22458%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M451%2C180%20L489.0%2C164%20L527%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22470%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22494%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22528%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M521%2C180%20L559.0%2C164%20L597%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22540%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22564%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22598%22%20y%3D%22180%22%20width%3D%2262%22%20height%3D%2266%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.88%22%2F%3E%3Cpath%20d%3D%22M591%2C180%20L629.0%2C164%20L667%2C180%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22610%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22634%22%20y%3D%22202%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%22600%22%20y%3D%22166%22%20width%3D%2272%22%20height%3D%2280%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M592%2C166%20L636%2C138%20L680%2C166%20Z%22%20fill%3D%22%23B3491F%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22626%22%20y%3D%22118%22%20width%3D%2220%22%20height%3D%2230%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M622%2C118%20L636%2C98%20L650%2C118%20Z%22%20fill%3D%22%23B3491F%22%2F%3E%3Crect%20x%3D%22629%22%20y%3D%22196%22%20width%3D%2214%22%20height%3D%2250%22%20fill%3D%22%231C2E22%22%20opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22246%22%20width%3D%22800%22%20height%3D%2254%22%20fill%3D%22%23152219%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20Q200%2C272%20400%2C286%20Q600%2C300%20800%2C278%20L800%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.45%22%2F%3E%3C%2Fsvg%3E" alt="Vila de Biribiri"><div class="credit">ilustração do guia</div></div>
+        </div>
+      </div>
+
+      <div class="stop destaque" data-start="2027-01-01T14:30" data-title="Cachoeira da Sentinela">
+        <div class="time mono">14:30 – 16:30</div>
+        <div>
+          <span class="tag">cachoeira</span>
+          <h3>Cachoeira da Sentinela</h3>
+          <p>No caminho de volta, a 7 km da entrada. É a mais tranquila das duas, sem dificuldade de acesso — boa para fechar o dia com calma antes do parque fechar às 17h30.</p>
+          <div class="meta"><span>≈7 km da entrada</span><span>acesso fácil</span></div>
+          <div class="stop-photo" data-fotos="Cachoeira da Sentinela Biribiri|Cachoeira Sentinela|Parque Estadual do Biribiri|Biribiri"><img src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ceu%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231C2E22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23152219%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22agua%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220.95%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23F3ECDA%22%20stop-opacity%3D%220.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F3ECDA%22%20stop-opacity%3D%220.45%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22300%22%20fill%3D%22url%28%23ceu%29%22%2F%3E%3Ccircle%20cx%3D%22652%22%20cy%3D%2250%22%20r%3D%2224%22%20fill%3D%22%23D89B3C%22%20opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C104%20L142%2C82%20L244%2C152%20L226%2C300%20Z%22%20fill%3D%22%23304738%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M800%2C300%20L800%2C92%20L652%2C72%20L548%2C160%20L566%2C300%20Z%22%20fill%3D%22%23293e31%22%20opacity%3D%221.0%22%2F%3E%3Cpath%20d%3D%22M226%2C300%20L244%2C152%20L548%2C160%20L566%2C300%20Z%22%20fill%3D%22%231d2e24%22%20opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%22306%22%20y%3D%22140%22%20width%3D%22190%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%233a5543%22%2F%3E%3Cpath%20d%3D%22M325.0%2C156%20Q320.0%2C190%20316.0%2C228%20L380.0%2C228%20Q376.0%2C190%20371.0%2C156%20Z%22%20fill%3D%22url%28%23agua%29%22%2F%3E%3Cpath%20d%3D%22M371.0%2C156%20Q366.0%2C190%20362.0%2C228%20L438.0%2C228%20Q434.0%2C190%20429.0%2C156%20Z%22%20fill%3D%22url%28%23agua%29%22%2F%3E%3Cpath%20d%3D%22M429.0%2C156%20Q424.0%2C190%20420.0%2C228%20L484.0%2C228%20Q480.0%2C190%20475.0%2C156%20Z%22%20fill%3D%22url%28%23agua%29%22%2F%3E%3Cellipse%20cx%3D%22388%22%20cy%3D%22233%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.27%22%2F%3E%3Cellipse%20cx%3D%22391%22%20cy%3D%22239%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.50%22%2F%3E%3Cellipse%20cx%3D%22350%22%20cy%3D%22239%22%20rx%3D%225%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.19%22%2F%3E%3Cellipse%20cx%3D%22385%22%20cy%3D%22243%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.21%22%2F%3E%3Cellipse%20cx%3D%22499%22%20cy%3D%22240%22%20rx%3D%2210%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.20%22%2F%3E%3Cellipse%20cx%3D%22397%22%20cy%3D%22236%22%20rx%3D%2210%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.49%22%2F%3E%3Cellipse%20cx%3D%22448%22%20cy%3D%22220%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.28%22%2F%3E%3Cellipse%20cx%3D%22441%22%20cy%3D%22257%22%20rx%3D%2210%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.42%22%2F%3E%3Cellipse%20cx%3D%22389%22%20cy%3D%22242%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.49%22%2F%3E%3Cellipse%20cx%3D%22451%22%20cy%3D%22216%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.41%22%2F%3E%3Cellipse%20cx%3D%22408%22%20cy%3D%22252%22%20rx%3D%228%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.16%22%2F%3E%3Cellipse%20cx%3D%22429%22%20cy%3D%22238%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.39%22%2F%3E%3Cellipse%20cx%3D%22445%22%20cy%3D%22232%22%20rx%3D%2214%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.50%22%2F%3E%3Cellipse%20cx%3D%22437%22%20cy%3D%22233%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.23%22%2F%3E%3Cellipse%20cx%3D%22407%22%20cy%3D%22242%22%20rx%3D%2211%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.47%22%2F%3E%3Cellipse%20cx%3D%22427%22%20cy%3D%22223%22%20rx%3D%2211%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.43%22%2F%3E%3Cellipse%20cx%3D%22460%22%20cy%3D%22246%22%20rx%3D%2214%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.42%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22221%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.43%22%2F%3E%3Cellipse%20cx%3D%22358%22%20cy%3D%22258%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.29%22%2F%3E%3Cellipse%20cx%3D%22319%22%20cy%3D%22253%22%20rx%3D%2212%22%20ry%3D%226%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.21%22%2F%3E%3Cellipse%20cx%3D%22411%22%20cy%3D%22239%22%20rx%3D%2214%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.43%22%2F%3E%3Cellipse%20cx%3D%22453%22%20cy%3D%22256%22%20rx%3D%2215%22%20ry%3D%228%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.38%22%2F%3E%3Cellipse%20cx%3D%22366%22%20cy%3D%22250%22%20rx%3D%226%22%20ry%3D%223%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.15%22%2F%3E%3Cellipse%20cx%3D%22467%22%20cy%3D%22232%22%20rx%3D%2210%22%20ry%3D%225%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.48%22%2F%3E%3Cellipse%20cx%3D%22316%22%20cy%3D%22247%22%20rx%3D%2213%22%20ry%3D%227%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.22%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22245%22%20rx%3D%227%22%20ry%3D%224%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.36%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22258%22%20rx%3D%22178%22%20ry%3D%2234%22%20fill%3D%22%2315241a%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22254%22%20rx%3D%22140%22%20ry%3D%2224%22%20fill%3D%22%2320352a%22%20opacity%3D%220.88%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22248%22%20rx%3D%2286%22%20ry%3D%2213%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.12%22%2F%3E%3Cellipse%20cx%3D%22172%22%20cy%3D%22268%22%20rx%3D%2256%22%20ry%3D%2223%22%20fill%3D%22%2357724A%22%20opacity%3D%220.42%22%2F%3E%3Cellipse%20cx%3D%22632%22%20cy%3D%22264%22%20rx%3D%2250%22%20ry%3D%2221%22%20fill%3D%22%2357724A%22%20opacity%3D%220.4%22%2F%3E%3Cellipse%20cx%3D%22272%22%20cy%3D%22282%22%20rx%3D%2236%22%20ry%3D%2214%22%20fill%3D%22%2357724A%22%20opacity%3D%220.3%22%2F%3E%3Cellipse%20cx%3D%22530%22%20cy%3D%22284%22%20rx%3D%2240%22%20ry%3D%2215%22%20fill%3D%22%2357724A%22%20opacity%3D%220.32%22%2F%3E%3Cpath%20d%3D%22M0%2C300%20L0%2C288%20Q200%2C276%20400%2C294%20Q600%2C276%20800%2C288%20L800%2C300%20Z%22%20fill%3D%22%23F3ECDA%22%20opacity%3D%220.22%22%2F%3E%3Cpath%20d%3D%22M26%2C300%20Q36%2C258%2048%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M94%2C300%20Q104%2C245%20116%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.48%22%2F%3E%3Cpath%20d%3D%22M162%2C300%20Q172%2C232%20184%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.58%22%2F%3E%3Cpath%20d%3D%22M230%2C300%20Q240%2C258%20252%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M298%2C300%20Q308%2C245%20320%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.48%22%2F%3E%3Cpath%20d%3D%22M366%2C300%20Q376%2C232%20388%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.58%22%2F%3E%3Cpath%20d%3D%22M434%2C300%20Q444%2C258%20456%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M502%2C300%20Q512%2C245%20524%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.48%22%2F%3E%3Cpath%20d%3D%22M570%2C300%20Q580%2C232%20592%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.58%22%2F%3E%3Cpath%20d%3D%22M638%2C300%20Q648%2C258%20660%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M706%2C300%20Q716%2C245%20728%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.48%22%2F%3E%3Cpath%20d%3D%22M774%2C300%20Q784%2C232%20796%2C300%20Z%22%20fill%3D%22%2357724A%22%20opacity%3D%220.58%22%2F%3E%3C%2Fsvg%3E" alt="Cachoeira da Sentinela"><div class="credit">ilustração do guia</div></div>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2027-01-01T19:30" data-title="Última noite no centro">
+        <div class="time mono">19:30</div>
+        <div>
+          <span class="tag">gastronomia</span>
+          <h3>Última noite no centro</h3>
+          <p>Primeiro dia do ano: boa parte do comércio abre mais tarde ou nem abre. Vale conferir de tarde o que estará funcionando à noite, ou já deixar um plano B de jantar resolvido.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="day-num">04</div>
+      <div class="day-head">
+        <div class="date">Sábado · 02/01/2027</div>
+        <h2>Volta</h2>
+      </div>
+
+      <div class="stop" data-start="2027-01-02T09:00" data-title="Manhã e check-out">
+        <div class="time mono">09:00</div>
+        <div>
+          <span class="tag">logística</span>
+          <h3>Café, uma última volta e check-out</h3>
+          <p>Se sobrou museu do primeiro dia, sábado o Museu do Diamante abre das 10h às 17h. O Mercado Velho também costuma ser mais movimentado nas manhãs de sábado.</p>
+        </div>
+      </div>
+
+      <div class="stop" data-start="2027-01-02T12:00" data-title="Diamantina → casa">
+        <div class="time mono">12:00</div>
+        <div>
+          <span class="tag">deslocamento</span>
+          <h3>Diamantina → São Gonçalo do Pará</h3>
+          <p>Mesmas 5h30 da ida. Saindo ao meio-dia você chega antes de escurecer, o que ajuda bastante nos trechos de serra.</p>
+          <div class="meta"><span>315 km</span><span>≈5h30</span></div>
+          <div class="links"><a href="https://www.google.com/maps/dir/?api=1&origin=Diamantina,+MG&destination=S%C3%A3o+Gon%C3%A7alo+do+Par%C3%A1,+MG" target="_blank" rel="noopener">rota no maps</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="foot-wrap">
+    <h3>Confirmar antes de viajar</h3>
+    <ul>
+      <li><strong>Guia para o Crioulo no dia 31:</strong> a trilha só pode ser feita acompanhada, e esse é o único ponto do roteiro sem confirmação. Ligue em <strong>(38) 99976-5621</strong> antes de sair. O funcionamento do parque já está confirmado: terça a domingo e feriados, 7h às 17h.</li>
+      <li><strong>Ingresso do Rio Preto:</strong> R$20 por pessoa, comprado pelo portal Cidadão MG ou pelo app MG. Vale resolver antes para não depender de sinal na portaria.</li>
+      <li><strong>Sol forte, não chuva:</strong> a previsão para os quatro dias é de céu limpo, máxima perto de 29&nbsp;°C e quase nenhuma chance de chuva. Boa notícia para as trilhas, mas o Crioulo é campo aberto sem sombra — leve mais água do que acha que precisa e saia cedo.</li>
+      <li><strong>Réveillon confirmado:</strong> Largo Dom João, 31/12 a partir das 22h, entrada gratuita, com Felipe Junior e Projeto Vixe Maria, Wilson e Bruno, Max Willer e Vitória Dias.</li>
+    </ul>
+
+    <h3>Contatos</h3>
+    <div class="contato">
+      Parque Estadual do Rio Preto — (38) 99976-5621 ou (38) 3531-3919<br>
+      parque.riopreto@meioambiente.mg.gov.br<br><br>
+      Parque Estadual do Biribiri — (38) 3532-6698 ou (38) 3531-7284<br>
+      parque.biribiri@meioambiente.mg.gov.br
+    </div>
+
+    <h3>O que não vai rolar nessa data</h3>
+    <ul>
+      <li><strong>Vesperata:</strong> a serenata nas sacadas da Rua da Quitanda, uma das marcas de Diamantina, só acontece de abril a outubro. Em dezembro e janeiro não tem — não conte com ela.</li>
+      <li><strong>Museu do Diamante:</strong> fecha domingo e segunda, e no feriado de 01/01 provavelmente também. Por isso ele está no dia 30.</li>
+    </ul>
+
+    <h3>Na mala</h3>
+    <ul>
+      <li>Calçado de trilha com solado antiderrapante e que possa molhar — o próprio parque recomenda.</li>
+      <li>Boné ou chapéu e protetor solar reforçado: a previsão é de sol aberto nos quatro dias, e o Crioulo não tem onde se abrigar.</li>
+      <li>Água e lanche para a trilha do Crioulo (3h) e dinheiro em espécie — sinal de celular é fraco na região do parque.</li>
+      <li>Protetor solar: boa parte do percurso é campo rupestre, sem sombra.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---- contagem regressiva e lembretes ---- */
+  var stops = Array.prototype.slice.call(document.querySelectorAll('.stop[data-start]')).map(function(el){
+    return { el: el, start: new Date(el.getAttribute('data-start')), title: el.getAttribute('data-title') };
+  }).sort(function(a,b){ return a.start - b.start; });
+
+  var nbTitle = document.getElementById('nb-title');
+  var nbCount = document.getElementById('nb-count');
+  var nbBtn = document.getElementById('nb-notify');
+  var agendados = [];
+
+  function delta(ms){
+    if(ms <= 0) return 'agora';
+    var s = Math.floor(ms/1000);
+    var d = Math.floor(s/86400); s -= d*86400;
+    var h = Math.floor(s/3600); s -= h*3600;
+    var m = Math.floor(s/60);
+    var p = [];
+    if(d>0) p.push(d+'d');
+    if(h>0||d>0) p.push(h+'h');
+    p.push(m+'min');
+    return 'em ' + p.join(' ');
+  }
+
+  function atualiza(){
+    var agora = new Date();
+    stops.forEach(function(s){ s.el.classList.remove('current'); });
+    var prox = null;
+    for(var i=0;i<stops.length;i++){ if(stops[i].start > agora){ prox = stops[i]; break; } }
+    if(!prox){
+      nbTitle.textContent = 'viagem concluída';
+      nbCount.textContent = '';
+      return;
+    }
+    prox.el.classList.add('current');
+    nbTitle.textContent = prox.title;
+    nbCount.textContent = delta(prox.start - agora);
+  }
+
+  function agendar(){
+    agendados.forEach(clearTimeout);
+    agendados = [];
+    var agora = new Date();
+    stops.forEach(function(s){
+      var quando = new Date(s.start.getTime() - 15*60000);
+      var espera = quando - agora;
+      if(espera > 0 && espera < 2147483000){
+        agendados.push(setTimeout(function(){
+          if(Notification.permission === 'granted'){
+            new Notification('Daqui a 15 min: ' + s.title);
+          }
+        }, espera));
+      }
+    });
+  }
+
+  nbBtn.addEventListener('click', function(){
+    if(!('Notification' in window)){
+      nbBtn.textContent = 'sem suporte neste navegador';
+      return;
+    }
+    Notification.requestPermission().then(function(p){
+      if(p === 'granted'){
+        nbBtn.textContent = 'lembretes ativos (aba aberta)';
+        agendar();
+      } else {
+        nbBtn.textContent = 'permissão negada';
+      }
+    });
+  });
+
+  atualiza();
+  setInterval(atualiza, 30000);
+
+  /* ---- fotos livres do Wikimedia Commons ---- */
+  function esc(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+
+  /* ---- fotos do Wikimedia Commons, com filtro de relevância ----
+     Duas travas, porque uma busca solta traz lixo: "Cachoeira do Crioulo"
+     já devolveu um PDF de entrevista sobre capoeira, onde "cachoeira" é
+     outra coisa. Só entra arquivo de imagem cujo título contenha TODAS as
+     palavras significativas do termo. Não achou? Fica a ilustração. */
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+  function ehImagem(t){ return /\.(jpe?g|png|webp|gif)$/i.test(t||''); }
+
+  function relevante(titulo, termo){
+    var t = norm(titulo);
+    var palavras = norm(termo).split(/[^a-z0-9]+/).filter(function(p){
+      return p.length >= 4 && ['para','pela','pelo','como','mais','onde'].indexOf(p) < 0;
+    });
+    if(!palavras.length) return true;
+    return palavras.every(function(p){ return t.indexOf(p) >= 0; });
+  }
+
+  function buscarFoto(termo){
+    var u = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search'
+      + '&gsrsearch=' + encodeURIComponent(termo + ' filetype:bitmap')
+      + '&gsrlimit=8&gsrnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*';
+    return fetch(u).then(function(r){ return r.json(); }).then(function(d){
+      var pages = d && d.query && d.query.pages;
+      if(!pages) return null;
+      var candidatos = Object.keys(pages).map(function(k){ return pages[k]; })
+        .sort(function(a,b){ return (a.index||0) - (b.index||0); });
+      for(var i=0;i<candidatos.length;i++){
+        var p = candidatos[i];
+        if(!p.imageinfo || !p.imageinfo[0]) continue;
+        var titulo = (p.title||'').replace(/^File:/,'');
+        if(!ehImagem(titulo)) continue;
+        if(!relevante(titulo, termo)) continue;
+        return {
+          src: p.imageinfo[0].thumburl || p.imageinfo[0].url,
+          titulo: titulo,
+          pagina: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent((p.title||'').replace(/ /g,'_'))
+        };
+      }
+      return null;
+    }).catch(function(){ return null; });
+  }
+
+  function cascata(termos, i){
+    i = i || 0;
+    if(i >= termos.length) return Promise.resolve(null);
+    return buscarFoto(termos[i]).then(function(f){ return f || cascata(termos, i+1); });
+  }
+
+  // Rede de seguranca: cartao desenhado, pra nunca ficar buraco no roteiro.
+  function cartaoDesenhado(nome){
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300">'
+      + '<rect width="800" height="300" fill="#1C2E22"/>'
+      + '<path d="M0,230 L150,140 L260,210 L400,110 L540,200 L680,130 L800,190 L800,300 L0,300 Z" fill="#57724A" opacity="0.55"/>'
+      + '<path d="M0,260 L180,190 L330,245 L470,175 L620,240 L800,195 L800,300 L0,300 Z" fill="#B3491F" opacity="0.35"/>'
+      + '<circle cx="650" cy="80" r="26" fill="#D89B3C" opacity="0.8"/></svg>';
+    var uri = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(svg);
+    return '<div style="position:relative;border-radius:4px;overflow:hidden">'
+      + '<img src="'+uri+'" alt="" style="width:100%;height:190px;object-fit:cover;display:block">'
+      + '<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px;'
+      + 'background:linear-gradient(transparent,rgba(28,46,34,.9));color:#F3ECDA;'
+      + 'font-family:Fraunces,serif;font-size:17px">' + esc(nome) + '</div></div>';
+  }
+
+  document.querySelectorAll('.stop-photo[data-fotos]').forEach(function(el){
+    var termos = el.getAttribute('data-fotos').split('|')
+      .map(function(t){ return t.trim(); }).filter(Boolean);
+    var nome = termos[0] || '';
+    cascata(termos).then(function(f){
+      if(!f){ el.innerHTML = cartaoDesenhado(nome); return; }
+      el.innerHTML = '<img loading="lazy" src="'+f.src+'" alt="'+esc(f.titulo)+'">'
+        + '<div class="credit">'+esc(f.titulo)+' — <a href="'+f.pagina+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
+    });
+  });
+
+  cascata(['Centro histórico de Diamantina','Casa da Glória Diamantina','Diamantina Minas Gerais']).then(function(f){
+    if(f) document.getElementById('hero-photo').style.backgroundImage = "url('"+f.src+"')";
+  });
+})();
+</script>
+
+</body>
+</html>
